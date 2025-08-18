@@ -1,0 +1,248 @@
+.ss-dashboard-donut {
+  position: relative;
+  align-items: center;
+
+  .service-up {
+    position: relative;
+    min-width: 90px;
+  }
+
+  .service-up-label {
+    color: #404040;
+  }
+
+  .service-up-number {
+    font-family: "Kanit-Medium", "Kanit", sans-serif !important;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 40px;
+    width: 110px;
+    text-align: right;
+  }
+
+  .service-up-unit-line {
+    font-family: "Kanit-Medium", "Kanit", sans-serif !important;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 15px;
+    border-top: 3px solid #7b8d71;
+    color: #7f7f7f;
+  }
+
+  .donut {
+    width: 218px;
+    height: 218px;
+    position: relative;
+    overflow: hidden;
+    left: 0;
+
+  }
+
+  .donut::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 206px;
+    height: 206px;
+    border-radius: 50%;
+  }
+
+  .donut::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 166px;
+    height: 166px;
+    border: 6px solid #7b8d71;
+    /* Inner hole color */
+    border-radius: 50%;
+    background-color: white;
+    /* Background color for the hole */
+    clip-path: var(--donut-after-polygon);
+  }
+
+  .totalSlice {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transform-origin: center;
+    background-color: #7b8d71;
+    clip-path: var(--totalslice-polygon);
+  }
+
+  .donut-chart-slice {
+    position: absolute;
+    width: 206px;
+    height: 206px;
+    border-radius: 50%;
+  }
+
+  .donut-chart-slice::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    background-color: white;
+  }
+
+  .slice1 {
+    background-color: #bfbfbf;
+  }
+
+  .slice2 {
+    background-color: #fedb75;
+  }
+
+  .slice3 {
+    background-color: #f3ed7d;
+  }
+
+  .slice4 {
+    background-color: #e3eb90;
+  }
+
+  .slice5 {
+    background-color: #bdccb5;
+  }
+
+  .slice6 {
+    background-color: #9db690;
+  }
+
+
+  // colors = ['#9DB690', '#BDCCB5', '#E3EB90', '#F3ED7D', '#F8F395', '#FFFFD8', '#FFFFD8', '#FFFFD8', '#FFFFD8', '#FFFFD8', '#FFFFD8', '#FFFFD8'];
+  .sliceLabel {
+    position: absolute;
+    width: 20px;
+    font-family: "Kanit-Medium", "Kanit", sans-serif !important;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    color: #404040;
+    z-index: 10;
+  }
+
+  .donut-chart-description {
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .donut-chart-hole {
+    cursor: pointer;
+    width: 135px;
+    height: 135px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    margin: 41.5px auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .donut-chart-text {
+    font-family: "Kanit-Medium", "Kanit", sans-serif !important;
+    font-style: normal;
+    font-weight: 500;
+    color: #7f7f7f;
+  }
+
+  .donut-chart-text.title {
+    font-size: 19px;
+    line-height: 19px;
+  }
+
+  .donut-chart-text.total {
+    font-size: 40px;
+    line-height: 40px;
+    color: #404040;
+  }
+
+  .donut-chart-text.unit {
+    font-size: 19px;
+    line-height: 19px;
+  }
+
+  .donut-total-label-line {
+    position: absolute;
+    left: 0%;
+    background-color: #7b8d71;
+    width: 109px;
+    height: 3px;
+    z-index: 0;
+  }
+}
+
+.chart-label {
+  display: flex;
+  position: absolute;
+  bottom: -5px;
+  gap: 5px;
+  left: 15px;
+
+  &-color {
+    width: 18px;
+    height: 15px;
+    background: #9db690;
+    border-radius: 2.5px;
+  }
+
+  &-detail {
+    font-size: 10px;
+    line-height: 15px;
+    color: #404040;
+  }
+}
+
+.get-postion {
+  position: absolute;
+  left: 185px;
+  width: 200px;
+  height: 200px;
+  padding: 2px;
+  border-radius: 50%;
+  // background-color: green;
+
+  p {
+    cursor: pointer;
+    position: absolute;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    margin-left: 8px;
+    z-index: 2;
+  }
+}
+
+@media only screen and (max-width: 640px) {
+  .service-up {
+    display: none !important;
+  }
+
+  .get-postion {
+    left: 13px;
+  }
+}

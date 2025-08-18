@@ -1,0 +1,45 @@
+<div class="d-flex flex-row px-1 ss-dashboard-donut">
+  <div *ngIf="totalup != 0" class="d-flex flex-column align-items-start service-up">
+    <div class="d-flex flex-column w-100 align-items-start">
+      <div class="ss-h-4 service-up-label">ACTIVE</div>
+      <div class="d-flex flex-row w-100 align-items-end">
+        <div class="me-2 service-up-number">
+          {{ document.Projects.total- document.Projects.terminate }}
+        </div>
+        <div class="flex-fill py-1 service-up-unit-line">
+          {{document.Projects.total- document.Projects.terminate <= 1 ? 'service' : 'services' }} </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center donut"
+      style="--donut-after-polygon : {{ donutServiceUp.getPolygon() }};"
+      [ngStyle]="{ 'margin-top': donutServiceUp.getTotal().marginTop }">
+      <div *ngIf="totalup != 0" class="donut-total-label-line"
+        [ngStyle]="{ top: donutServiceUp.getTotal().labelRight }">
+      </div>
+      <div class="donut-chart-description" (click)="totalFilter('total')">
+        <div class="donut-chart-hole">
+          <span class="donut-chart-text title">Total</span>
+          <span class="donut-chart-text total">{{document.Projects.Lists.length }}</span>
+          <span class="donut-chart-text unit">{{ document.Projects.Lists.length <= 1 ? 'project' : 'projects' }}</span>
+        </div>
+      </div>
+      <div class="totalSlice" style="--totalslice-polygon : {{ donutServiceUp.getPolygon() }}"></div>
+      <div *ngFor="let item of donutSlices; let x = index" [attr.data-id]="item.getClass()"
+        class="donut-chart-slice {{ item.getClass() }}"
+        [ngStyle]="{ 'clip-path': item.getPolygon() ,'background-color': colors[donutSlices.length-(x+1)] }">
+      </div>
+    </div>
+
+    <div class="get-postion" *ngFor="let item of donutSlices; let x = index">
+      <p (click)="this.totalFilter(item)"
+        [ngStyle]="{
+          top: item.getPosition()[1],
+          left: item.getPosition()[0],
+          'margin-left': item.getIncident() < 99 ? '5px' : '0' ,'font-size': item.getIncident() < 999 ? '14px' : '12px'}">
+        {{item.getIncident() != 0 ? item.getIncident() : ''}}
+      </p>
+    </div>
+
+  </div>
